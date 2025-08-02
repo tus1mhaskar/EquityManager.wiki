@@ -1,0 +1,18 @@
+CREATE TABLE Transactions (
+    TransactionID INT PRIMARY KEY IDENTITY(1,1),
+    TradeID INT NOT NULL,
+    Version INT NOT NULL,
+    SecurityCode NVARCHAR(10) NOT NULL,
+    Quantity INT NOT NULL,
+    ActionType NVARCHAR(10) NOT NULL, -- INSERT/UPDATE/CANCEL
+    TradeType NVARCHAR(10) NOT NULL, -- Buy/Sell
+    CreatedDate DATETIME2 DEFAULT GETDATE()
+);
+GO
+
+CREATE TABLE Positions (
+    PositionID INT PRIMARY KEY IDENTITY(1,1),
+    SecurityCode NVARCHAR(10) NOT NULL UNIQUE,
+    Quantity INT NOT NULL,
+    LastUpdated DATETIME2 DEFAULT GETDATE()
+);
